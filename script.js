@@ -1,804 +1,168 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdLink Marketing - Connect Ads to Products</title>
-    <style>
-        /* Reset and Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary: #4361ee;
-            --secondary: #3a0ca3;
-            --accent: #f72585;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --success: #4cc9f0;
-            --gray: #6c757d;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        body {
-            background-color: #f5f7fb;
-            color: var(--dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        /* Header Styles */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo i {
-            margin-right: 10px;
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0.8rem;
-            border-radius: 4px;
-        }
-
-        nav ul li a:hover, nav ul li a.active {
-            background-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Search Bar */
-        .search-container {
-            margin: 2rem 0;
-            position: relative;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            border-radius: 50px;
-            border: none;
-            box-shadow: var(--shadow);
-            font-size: 1rem;
-            padding-left: 3rem;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 1.2rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gray);
-        }
-
-        /* Page Container */
-        .page {
-            display: none;
-            padding: 2rem 0;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        /* Page 1: All Ads */
-        .ads-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .ad-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-            cursor: pointer;
-        }
-
-        .ad-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .ad-image {
-            height: 160px;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .ad-content {
-            padding: 1.2rem;
-        }
-
-        .ad-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .ad-description {
-            color: var(--gray);
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-
-        .ad-link {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 0.5rem 1.2rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background 0.3s ease;
-            cursor: pointer;
-        }
-
-        .ad-link:hover {
-            background: var(--secondary);
-        }
-
-        /* Page 2: Products */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-image {
-            height: 180px;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .product-content {
-            padding: 1.2rem;
-        }
-
-        .product-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .product-price {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .product-description {
-            color: var(--gray);
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-
-        .product-actions {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .product-btn {
-            flex: 1;
-            text-align: center;
-            padding: 0.6rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            margin: 0 0.2rem;
-            cursor: pointer;
-        }
-
-        .buy-btn {
-            background: var(--primary);
-            color: white;
-        }
-
-        .buy-btn:hover {
-            background: var(--secondary);
-        }
-
-        .ad-btn {
-            background: var(--accent);
-            color: white;
-        }
-
-        .ad-btn:hover {
-            background: #d9047a;
-        }
-
-        /* Page 3: Analytics */
-        .analytics-container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .analytics-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--dark);
-            border-bottom: 2px solid var(--light);
-            padding-bottom: 0.5rem;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: var(--light);
-            padding: 1.5rem;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: var(--shadow);
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        .visitor-list {
-            margin-top: 2rem;
-        }
-
-        .visitor-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem;
-            border-bottom: 1px solid #eee;
-        }
-
-        .visitor-info {
-            display: flex;
-            align-items: center;
-        }
-
-        .visitor-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 1rem;
-            font-weight: 700;
-        }
-
-        .visitor-details h4 {
-            margin-bottom: 0.2rem;
-        }
-
-        .visitor-details p {
-            color: var(--gray);
-            font-size: 0.8rem;
-        }
-
-        .visitor-time {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        /* Zoom Ad Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 10px;
-            max-width: 900px;
-            width: 100%;
-            max-height: 90vh;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid #eee;
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--gray);
-        }
-
-        .modal-body {
-            padding: 1.5rem;
-            max-height: calc(90vh - 120px);
-            overflow-y: auto;
-        }
-
-        .zoom-ad-container {
-            margin-bottom: 2rem;
-        }
-
-        .zoom-ad-image {
-            width: 100%;
-            max-height: 400px;
-            object-fit: contain;
-            border-radius: 8px;
-            cursor: zoom-in;
-            transition: transform 0.3s ease;
-        }
-
-        .zoom-ad-image.zoomed {
-            transform: scale(1.5);
-            cursor: zoom-out;
-        }
-
-        .zoom-ad-details {
-            margin-top: 1rem;
-        }
-
-        .zoom-ad-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .zoom-ad-description {
-            color: var(--gray);
-            line-height: 1.6;
-        }
-
-        /* Video Ads Slider */
-        .video-ads-container {
-            margin-top: 2rem;
-        }
-
-        .video-slider {
-            position: relative;
-            overflow: hidden;
-            border-radius: 8px;
-            background: #000;
-        }
-
-        .video-slides {
-            display: flex;
-            transition: transform 0.5s ease;
-        }
-
-        .video-slide {
-            min-width: 100%;
-            position: relative;
-        }
-
-        .video-slide video {
-            width: 100%;
-            display: block;
-        }
-
-        .video-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.7));
-            color: white;
-            padding: 1.5rem;
-        }
-
-        .video-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .video-description {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .video-controls {
-            display: flex;
-            justify-content: center;
-            margin-top: 1rem;
-            gap: 10px;
-        }
-
-        .video-control-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .video-control-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
-        }
-
-        .video-progress {
-            margin-top: 1rem;
-            display: flex;
-            gap: 5px;
-            justify-content: center;
-        }
-
-        .progress-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .progress-dot.active {
-            background: white;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 2rem 0;
-            margin-top: 3rem;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-
-        .footer-section {
-            flex: 1;
-            min-width: 250px;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-section h3 {
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .footer-section p, .footer-section a {
-            color: #adb5bd;
-            margin-bottom: 0.5rem;
-            display: block;
-            text-decoration: none;
-        }
-
-        .footer-section a:hover {
-            color: white;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid #495057;
-            margin-top: 1.5rem;
-            color: #adb5bd;
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            nav ul {
-                margin-top: 1rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            nav ul li {
-                margin: 0.5rem;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-                position: absolute;
-                right: 15px;
-                top: 15px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-content {
-                max-width: 95%;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .ads-grid, .products-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .product-actions {
-                flex-direction: column;
-            }
-
-            .product-btn {
-                margin: 0.2rem 0;
-            }
-
-            .modal-body {
-                padding: 1rem;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-ad"></i>
-                    AdLink Marketing
-                </div>
-                <button class="mobile-menu-btn">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <nav>
-                    <ul>
-                        <li><a href="#" class="nav-link active" data-page="page1">All Ads</a></li>
-                        <li><a href="#" class="nav-link" data-page="page2">Products</a></li>
-                        <li><a href="#" class="nav-link" data-page="page3">Analytics</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <!-- Search Bar -->
-    <div class="container">
-        <div class="search-container">
-            <i class="fas fa-search search-icon"></i>
-            <input type="text" class="search-box" placeholder="Search ads, products, and more...">
-        </div>
-    </div>
-
-    <!-- Page 1: All Ads -->
-    <div class="container">
-        <div class="page active" id="page1">
-            <h2>All Advertisement Links</h2>
-            <div class="ads-grid">
-                <!-- Ads will be populated by JavaScript -->
-            </div>
-        </div>
-
-        <!-- Page 2: Products -->
-        <div class="page" id="page2">
-            <h2>Products with Ad Links</h2>
-            <div class="products-grid">
-                <!-- Products will be populated by JavaScript -->
-            </div>
-        </div>
-
-        <!-- Page 3: Analytics -->
-        <div class="page" id="page3">
-            <h2>Visitor Analytics</h2>
-            <div class="analytics-container">
-                <h3 class="analytics-title">Real-time Visitor Statistics</h3>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value" id="total-visitors">0</div>
-                        <div class="stat-label">Total Visitors</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="unique-visitors">0</div>
-                        <div class="stat-label">Unique Visitors</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="current-visitors">0</div>
-                        <div class="stat-label">Current Visitors</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="avg-time">0m</div>
-                        <div class="stat-label">Avg. Time on Site</div>
-                    </div>
-                </div>
-
-                <h3 class="analytics-title">Recent Visitors</h3>
-                <div class="visitor-list" id="visitor-list">
-                    <!-- Visitor list will be populated by JavaScript -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Zoom Ad Modal -->
-    <div class="modal-overlay" id="adModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">Advertisement Details</h3>
-                <button class="close-modal">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="zoom-ad-container">
-                    <img id="zoomAdImage" class="zoom-ad-image" src="" alt="Advertisement">
-                    <div class="zoom-ad-details">
-                        <h3 id="zoomAdTitle" class="zoom-ad-title"></h3>
-                        <p id="zoomAdDescription" class="zoom-ad-description"></p>
-                    </div>
-                </div>
-                
-                <div class="video-ads-container">
-                    <h3>Related Video Ads</h3>
-                    <div class="video-slider">
-                        <div class="video-slides" id="videoSlides">
-                            <!-- Video slides will be populated by JavaScript -->
-                        </div>
-                        <div class="video-controls">
-                            <button class="video-control-btn" id="prevVideo">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-                            <button class="video-control-btn" id="playPauseVideo">
-                                <i class="fas fa-play"></i>
-                            </button>
-                            <button class="video-control-btn" id="nextVideo">
-                                <i class="fas fa-chevron-right"></i>
-                            </button>
-                        </div>
-                        <div class="video-progress" id="videoProgress">
-                            <!-- Progress dots will be populated by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>About AdLink</h3>
-                    <p>Connecting advertisers with consumers through targeted product placements and analytics.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <a href="#">Home</a>
-                    <a href="#">Advertise with Us</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-envelope"></i> info@adlink.com</p>
-                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Marketing St, Ad City</p>
-                </div>
-            </div>
-            <div class="copyright">
-                &copy; 2023 AdLink Marketing. All rights reserved.
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Sample data for ads and products
+// Sample data for ads and products
         const adsData = [
-            {
+        
+ {  
+    id: 11,  
+    title: "Wireless Noise-Cancelling Headphones",  
+    price: "Approx. USD $199",  
+    description: "Premium wireless headphones with active noise cancellation, long battery life, and superior sound quality.",  
+    image: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerBlazes.jpg",  
+    adLink: "#affiliateLink7",  
+    videoAds: [  
+        {  
+            title: "Wireless Headphones – Product Demo",  
+            description: "See the demo showcasing features, design, and performance.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"  
+        }  
+    ]  
+  },
+
+  {  
+    id: 12,  
+    title: "Smart Fitness Tracker Watch",  
+    price: "Approx. USD $129",  
+    description: "Track your health and fitness with real-time heart rate monitoring, sleep tracking, and multi-sport modes.",  
+    image: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerJoyrides.jpg",  
+    adLink: "#affiliateLink8",  
+    videoAds: [  
+        {  
+            title: "Fitness Tracker – Feature Overview",  
+            description: "Monitor daily activity, workouts, and sleep patterns.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"  
+        }  
+    ]  
+  },
+
+  {  
+    id: 13,  
+    title: "Portable Bluetooth Speaker",  
+    price: "Approx. USD $89",  
+    description: "Compact and powerful speaker with waterproof design, long battery life, and crystal-clear sound.",  
+    image: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerEscapes.jpg",  
+    adLink: "#affiliateLink9",  
+    videoAds: [  
+        {  
+            title: "Bluetooth Speaker – Audio Demo",  
+            description: "Listen to the quality and volume of this portable Bluetooth speaker.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"  
+        }  
+    ]  
+  },
+
+  {  
+    id: 14,  
+    title: "High-Speed External SSD",  
+    price: "Approx. USD $149",  
+    description: "Reliable and fast external SSD with USB-C connectivity. Ideal for gamers, photographers, and professionals.",  
+    image: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerFun.jpg",  
+    adLink: "#affiliateLink10",  
+    videoAds: [  
+        {  
+            title: "External SSD – Speed Test",  
+            description: "Watch ultra-fast read/write speeds for large files.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"  
+        }  
+    ]  
+  },
+
+  {  
+    id: 15,  
+    title: "Wireless Ergonomic Mouse",  
+    price: "Approx. USD $59",  
+    description: "Comfortable wireless mouse with adjustable DPI, long battery life, and ergonomic design.",  
+    image: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerMeltdowns.jpg",  
+    adLink: "#affiliateLink11",  
+    videoAds: [  
+        {  
+            title: "Ergonomic Mouse – Usage Demo",  
+            description: "See how it improves productivity and comfort.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"  
+        }  
+    ]  
+  },
+    
+
+
+        
+
+        {  
+    id: 10,  
+    title: "Wireless Noise-Cancelling Headphones",  
+    price: "Approx. USD $199 (or local currency equivalent)",  
+    description: "Premium wireless headphones with active noise cancellation, long battery life, and superior sound quality. Perfect for work, travel, or leisure.",  
+    image: "data:image/jpeg;base64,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",  
+    adLink: "#affiliateLink7",  
+    videoAds: [  
+        {  
+            title: "Wireless Headphones – Product Demo",  
+            description: "Watch the demo showcasing features, design, and performance of these premium headphones.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"  
+        }  
+    ]  
+  },
+
+
+      
+        
+       {   
+    id: 7,  
+    title: "Novak Djokovic Signature On‑Court Polo (Argentine Blue)",  
+    price: "Approx. USD $155 (or local ARS equivalent)",  
+    description: "Official Novak Djokovic collaboration polo shirt—lightweight, breathable fabric, heat-bonded seams, perfect for fans or players wanting elite style and comfort.",  
+    image: "https://images.openai.com/static-rsc-1/3VJrwlNzZeaa3cjJHd5uDVtnm4qLB0cJ_q_ZO0E5YwdXtmLRi6vsMAh-Fedz-CrRf-2ccZxzU3eRP2LHU6w--nAs0Y-IdxJ4Z2j8GWJkB1RCMFfcB13reGHTwllgMQy82rXRhw1ny80KwdNfjZ59JQ",  
+    adLink: "#affiliateLink1",  
+    videoAds: [  
+        {  
+            title: "Novak Djokovic Polo – Product Showcase",  
+            description: "See Novak wearing and explaining his signature polo shirt.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"  
+        }  
+    ]  
+},
+
+{   
+    id: 8,  
+    title: "Novak Djokovic Athleisure Tracksuit Set",  
+    price: "Approx. USD $260 (or local ARS equivalent)",  
+    description: "Full tracksuit (jacket + pants) from Djokovic x Lacoste collaboration—stylish and comfortable for both on-court and daily wear in Argentina.",  
+    image: "https://wwd.com/wp-content/uploads/2023/08/LACOSTE-TRACKSUIT-FRANCHISE-PARIS-MAN-1-e1693501493746.jpeg",  
+    adLink: "#affiliateLink2",  
+    videoAds: [  
+        {  
+            title: "Novak Djokovic Tracksuit Preview",  
+            description: "Watch the Djokovic tracksuit in action—style, comfort, and premium features highlighted.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"  
+        }  
+    ]  
+},
+
+
+{   
+    id: 9,  
+    title: "Novak Djokovic Fan Cap & Visor Collection",  
+    price: "Approx. USD $70 (or local ARS equivalent)",  
+    description: "Stylish cap/visor from the Novak Djokovic collection—perfect entry-level fan merchandise for tennis lovers in Argentina. Lightweight, branded and affordable.",  
+    image: "https://images.prodirectsport.com/ProductImages/Main/1009107_Main_1796262.jpg",  
+    adLink: "#affiliateLink3",  
+    videoAds: [  
+        {  
+            title: "Novak Djokovic Fan Cap – Unboxing & Try-On",  
+            description: "Quick unboxing of the Djokovic branded cap—see fit, style and branding detail.",  
+            video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"  
+        }  
+    ]  
+},
+        
+        
+        
+        
+        
+        
+        
+        
+ 
+        
+        {
                 id: 1,
                 title: "Stop Losing Money on UPS Shipping! The Software That Finds the Cheapest & Fastest Rates (Free Trial Offer)",
                 description: "Ads Focus	Cost Reduction, Efficiency, E-commerce Integration (Shopify/WooCommerce), Free Trial/Subscription Model.",
@@ -979,8 +343,28 @@
                         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
                     }
                 ]
-            }
+            },
+
+            
+
+
+
+
+
+
+
         ];
+
+
+
+
+
+
+
+
+
+
+
 
         // Visitor analytics data
         let analyticsData = {
@@ -1032,6 +416,22 @@
             
             // Set up event listeners
             setupEventListeners();
+
+            // Add close modal event listener
+            const closeAdModalBtn = document.getElementById('closeAdModal');
+            if (closeAdModalBtn) {
+                closeAdModalBtn.addEventListener('click', closeAdModal);
+            }
+
+            // Optional: Close modal when clicking outside
+            const adModalEl = document.getElementById('adModal');
+            if (adModalEl) {
+                adModalEl.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeAdModal();
+                    }
+                });
+            }
         });
 
         // Set up event listeners
@@ -1074,11 +474,11 @@
 
             // Close modal
             closeModalBtn.addEventListener('click', closeAdModal);
-            adModal.addEventListener('click', function(e) {
-                if (e.target === adModal) {
-                    closeAdModal();
-                }
-            });
+            adModal.addEventListener('click', (e) => {
+                    if (e.target === adModal) {
+                        closeAdModal();
+                    }
+                });
 
             // Keyboard controls for modal
             document.addEventListener('keydown', function(e) {
@@ -1530,6 +930,784 @@
             
             localStorage.setItem('adlinkAnalytics', JSON.stringify(dataToSave));
         }
-    </script>
-</body>
-</html>
+
+
+
+  /*        ==============================
+            Blog Posts Data with Media
+        ============================== */
+
+
+
+        // Sample blog posts data with images and videos
+        const blogPosts = [
+            {
+                id: 1,
+                title: "Getting Started with Web Development",
+                content: "Web development is the work involved in developing a website for the Internet or an intranet. Web development can range from developing a simple single static page of plain text to complex web applications, electronic businesses, and social network services. In this comprehensive guide, we'll explore the fundamental technologies that power the web: HTML, CSS, and JavaScript. You'll learn how to structure content with HTML, style it with CSS, and add interactivity with JavaScript. We'll also cover responsive design principles to ensure your websites look great on all devices, from desktop computers to mobile phones. By the end of this tutorial, you'll have the skills to create your own basic website and understand the core concepts that underpin modern web development.",
+                fullContent: `
+                    <p>Web development is the work involved in developing a website for the Internet or an intranet. Web development can range from developing a simple single static page of plain text to complex web applications, electronic businesses, and social network services.</p>
+                    
+                    <h3>HTML: The Structure of the Web</h3>
+                    <p>HTML (HyperText Markup Language) is the standard markup language for documents designed to be displayed in a web browser. It provides the structure of a webpage, defining elements like headings, paragraphs, links, and images.</p>
+                    
+                    <h3>CSS: Styling the Web</h3>
+                    <p>CSS (Cascading Style Sheets) is used to describe the presentation of a document written in HTML. CSS describes how elements should be rendered on screen, on paper, in speech, or on other media.</p>
+                    
+                    <h3>JavaScript: Adding Interactivity</h3>
+                    <p>JavaScript is a programming language that enables interactive web pages. It is an essential part of web applications and is supported by all modern web browsers without the need for plug-ins.</p>
+                    
+                    <h3>Responsive Design</h3>
+                    <p>Responsive web design makes your web page look good on all devices. It uses CSS and HTML to resize, hide, shrink, enlarge, or move the content to make it look good on any screen.</p>
+                    
+                    <p>By mastering these fundamental technologies, you'll be well on your way to becoming a proficient web developer capable of creating modern, responsive websites.</p>
+                `,
+                author: "Jane Smith",
+                date: "October 15, 2023",
+                category: "Web Development",
+                media: {
+                    type: "slideshow",
+                    items: [
+                        {
+                            type: "image",
+                            url: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                            alt: "Web development workspace with code editor",
+                            title: "Modern Development Environment",
+                            description: "A clean, organized workspace is essential for productive coding sessions."
+                        },
+                        {
+                            type: "image", 
+                            url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                            alt: "HTML code on a screen",
+                            title: "Clean HTML Structure",
+                            description: "Well-structured HTML is the foundation of every great website."
+                        },
+                        {
+                            type: "video",
+                            url: "https://www.youtube.com/embed/qz0aGYrrlhU",
+                            title: "Web Development Tutorial",
+                            description: "Watch this video to see web development in action."
+                        }
+                    ],
+                    button1: { text: "Read Blog", action: "read" },
+                    button2: { text: "Buy Course", action: "buy" }
+                }
+            },
+            {
+                id: 2,
+                title: "The Future of Artificial Intelligence",
+                content: "Artificial intelligence is intelligence demonstrated by machines, as opposed to the natural intelligence displayed by animals including humans. Leading AI textbooks define the field as the study of intelligent agents. In this exploration of AI's future, we'll examine how machine learning algorithms are transforming industries from healthcare to finance. We'll discuss the ethical considerations of increasingly autonomous systems and consider what the rise of AI might mean for the future of work. The pace of advancement in AI research has accelerated dramatically in recent years, with breakthroughs in natural language processing, computer vision, and reinforcement learning pushing the boundaries of what's possible.",
+                fullContent: `
+                    <p>Artificial intelligence is intelligence demonstrated by machines, as opposed to the natural intelligence displayed by animals including humans. Leading AI textbooks define the field as the study of intelligent agents.</p>
+                    
+                    <h3>Machine Learning Revolution</h3>
+                    <p>Machine learning, a subset of AI, has seen remarkable progress in recent years. Algorithms can now recognize patterns in data that were previously undetectable to humans, leading to breakthroughs in fields like medicine, where AI can diagnose diseases from medical images with accuracy rivaling human experts.</p>
+                    
+                    <h3>Natural Language Processing</h3>
+                    <p>Advances in natural language processing have enabled AI systems to understand and generate human language with unprecedented fluency. From chatbots to translation services, these technologies are breaking down communication barriers and creating new possibilities for human-computer interaction.</p>
+                    
+                    <h3>Computer Vision</h3>
+                    <p>Computer vision algorithms can now identify objects, people, and activities in images and videos with remarkable accuracy. This technology powers everything from facial recognition systems to autonomous vehicles, and continues to improve at a rapid pace.</p>
+                    
+                    <h3>Ethical Considerations</h3>
+                    <p>As AI systems become more powerful and autonomous, important ethical questions emerge. How do we ensure these systems align with human values? What safeguards are needed to prevent misuse? These questions require careful consideration from technologists, policymakers, and society as a whole.</p>
+                    
+                    <p>The future of AI holds tremendous promise, but also significant challenges. By approaching this technology with both optimism and caution, we can work toward a future where AI enhances human capabilities and addresses some of our most pressing problems.</p>
+                `,
+                author: "John Doe",
+                date: "October 10, 2023",
+                category: "AI",
+                media: {
+                    type: "video",
+                    url: "https://www.youtube.com/embed/ad79nYk2keg",
+                    title: "AI Technology Overview",
+                    description: "Watch this video to understand the latest advancements in AI technology.",
+                    button1: { text: "Watch Video", action: "watch" },
+                    button2: { text: "View Demo", action: "demo" }
+                }
+            },
+            {
+                id: 3,
+                title: "Mastering CSS Grid Layout",
+                content: "CSS Grid Layout is a two-dimensional layout system for the web. It lets you lay content out in rows and columns, and has many features that make building complex layouts straightforward. In this deep dive into CSS Grid, we'll explore how to create responsive layouts without the need for media queries, how to position elements precisely within the grid, and how to use advanced features like grid template areas to create sophisticated page structures. We'll also compare CSS Grid with Flexbox to help you understand when to use each layout method. With practical examples and real-world use cases, you'll learn how to leverage the full power of CSS Grid in your projects.",
+                fullContent: `
+                    <p>CSS Grid Layout is a two-dimensional layout system for the web. It lets you lay content out in rows and columns, and has many features that make building complex layouts straightforward.</p>
+                    
+                    <h3>Grid Fundamentals</h3>
+                    <p>At its core, CSS Grid involves defining a grid container and then placing grid items within that container. The container becomes a grid when you set its display property to grid or inline-grid. From there, you can define the structure of your grid using properties like grid-template-columns and grid-template-rows.</p>
+                    
+                    <h3>Responsive Grids</h3>
+                    <p>One of the most powerful features of CSS Grid is its ability to create responsive layouts without media queries. Using the repeat() function with auto-fit or auto-fill, along with minmax() values, you can create grids that automatically adjust to available space.</p>
+                    
+                    <h3>Grid Template Areas</h3>
+                    <p>Grid template areas provide a visual way to define your layout. By naming areas of your grid and then assigning elements to those areas, you can create complex layouts that are easy to understand and maintain.</p>
+                    
+                    <h3>Alignment and Spacing</h3>
+                    <p>CSS Grid offers powerful alignment capabilities through properties like justify-items, align-items, justify-content, and align-content. These properties give you precise control over how grid items are positioned within their cells and how the grid as a whole is aligned within its container.</p>
+                    
+                    <h3>Grid vs. Flexbox</h3>
+                    <p>While both CSS Grid and Flexbox are powerful layout tools, they serve different purposes. Flexbox is ideal for one-dimensional layouts (either a row or a column), while Grid is designed for two-dimensional layouts (rows and columns together). Understanding when to use each will make you a more effective CSS developer.</p>
+                    
+                    <p>With practice, CSS Grid can transform how you approach web layout, enabling designs that were difficult or impossible with previous CSS layout methods.</p>
+                `,
+                author: "Sarah Johnson",
+                date: "October 5, 2023",
+                category: "CSS",
+                media: {
+                    type: "slideshow",
+                    items: [
+                        {
+                            type: "image",
+                            url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                            alt: "CSS Grid layout example",
+                            title: "CSS Grid in Action",
+                            description: "See how CSS Grid creates complex layouts with clean, maintainable code."
+                        },
+                        {
+                            type: "image",
+                            url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                            alt: "CSS code example",
+                            title: "Clean CSS Code",
+                            description: "Well-organized CSS makes maintaining and scaling your projects much easier."
+                        }
+                    ],
+                    button1: { text: "Read Tutorial", action: "read" },
+                    button2: { text: "Download Code", action: "download" }
+                }
+            }
+        ];
+
+        // Sample comments data
+        const sampleComments = [
+            {
+                id: 1,
+                postId: 1,
+                author: "Alex Johnson",
+                avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                text: "This is a great introduction to web development! I especially liked the section on responsive design.",
+                date: "October 16, 2023"
+            },
+            {
+                id: 2,
+                postId: 1,
+                author: "Maria Garcia",
+                avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                text: "As a beginner, I found this very helpful. The examples were clear and easy to follow.",
+                date: "October 17, 2023"
+            },
+            {
+                id: 3,
+                postId: 2,
+                author: "David Chen",
+                avatar: "https://randomuser.me/api/portraits/men/22.jpg",
+                text: "The future of AI is both exciting and concerning. We need to ensure ethical development.",
+                date: "October 12, 2023"
+            },
+            {
+                id: 4,
+                postId: 3,
+                author: "Lisa Wong",
+                avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+                text: "CSS Grid has completely changed how I approach layouts. This tutorial explains it perfectly!",
+                date: "October 7, 2023"
+            }
+        ];
+
+        // Initialize localStorage if not present
+        function initializeStorage() {
+            if (!localStorage.getItem('blogLikes')) {
+                localStorage.setItem('blogLikes', JSON.stringify({}));
+            }
+            
+            if (!localStorage.getItem('blogComments')) {
+                // Initialize with sample comments
+                const commentsByPost = {};
+                sampleComments.forEach(comment => {
+                    if (!commentsByPost[comment.postId]) {
+                        commentsByPost[comment.postId] = [];
+                    }
+                    commentsByPost[comment.postId].push(comment);
+                });
+                localStorage.setItem('blogComments', JSON.stringify(commentsByPost));
+            }
+        }
+
+        // Get likes from localStorage
+        function getLikes() {
+            return JSON.parse(localStorage.getItem('blogLikes'));
+        }
+
+        // Save likes to localStorage
+        function saveLikes(likes) {
+            localStorage.setItem('blogLikes', JSON.stringify(likes));
+        }
+
+        // Get comments from localStorage
+        function getComments() {
+            return JSON.parse(localStorage.getItem('blogComments'));
+        }
+
+        // Save comments to localStorage
+        function saveComments(comments) {
+            localStorage.setItem('blogComments', JSON.stringify(comments));
+        }
+
+        // Toggle like for a post
+        function toggleLike(postId) {
+            const likes = getLikes();
+            
+            if (likes[postId]) {
+                likes[postId] = false;
+            } else {
+                likes[postId] = true;
+            }
+            
+            saveLikes(likes);
+            updateLikeButton(postId);
+        }
+
+        // Update like button appearance
+        function updateLikeButton(postId) {
+            const likes = getLikes();
+            const likeBtn = document.querySelector(`.like-btn[data-post-id="${postId}"]`);
+            const likeCount = document.querySelector(`.like-count[data-post-id="${postId}"]`);
+            
+            if (likes[postId]) {
+                likeBtn.classList.add('liked');
+                likeCount.textContent = '1 like';
+            } else {
+                likeBtn.classList.remove('liked');
+                likeCount.textContent = '0 likes';
+            }
+        }
+
+        // Toggle comments section visibility
+        function toggleComments(postId) {
+            const commentsSection = document.querySelector(`.comments-section[data-post-id="${postId}"]`);
+            commentsSection.classList.toggle('active');
+        }
+
+        // Add a comment to a post
+        function addComment(postId, commentText) {
+            if (!commentText.trim()) return;
+            
+            const comments = getComments();
+            if (!comments[postId]) {
+                comments[postId] = [];
+            }
+            
+            comments[postId].push({
+                id: Date.now(),
+                author: "You",
+                avatar: "https://randomuser.me/api/portraits/men/1.jpg",
+                text: commentText,
+                date: new Date().toLocaleDateString()
+            });
+            
+            saveComments(comments);
+            displayComments(postId);
+            
+            // Clear the comment input
+            document.querySelector(`.comment-input[data-post-id="${postId}"]`).value = '';
+        }
+
+        // Display comments for a post
+        function displayComments(postId) {
+            const comments = getComments();
+            const commentsList = document.querySelector(`.comments-list[data-post-id="${postId}"]`);
+            
+            commentsList.innerHTML = '';
+            
+            if (comments[postId] && comments[postId].length > 0) {
+                comments[postId].forEach(comment => {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = 'comment';
+                    commentElement.innerHTML = `
+                        <img src="${comment.avatar}" alt="${comment.author}" class="comment-avatar">
+                        <div class="comment-content">
+                            <div class="comment-author">${comment.author}</div>
+                            <div class="comment-text">${comment.text}</div>
+                            <div class="comment-date">${comment.date}</div>
+                        </div>
+                    `;
+                    commentsList.appendChild(commentElement);
+                });
+            } else {
+                commentsList.innerHTML = '<p>No comments yet. Be the first to comment!</p>';
+            }
+        }
+
+        // Show comment preview on hover
+        function showCommentPreview(comment, event) {
+            const preview = document.getElementById('commentPreview');
+            preview.innerHTML = `
+                <div class="comment">
+                    <img src="${comment.avatar}" alt="${comment.author}" class="comment-avatar">
+                    <div class="comment-content">
+                        <div class="comment-author">${comment.author}</div>
+                        <div class="comment-text">${comment.text}</div>
+                        <div class="comment-date">${comment.date}</div>
+                    </div>
+                </div>
+            `;
+            
+            // Position the preview near the cursor
+            preview.style.left = (event.clientX + 10) + 'px';
+            preview.style.top = (event.clientY + 10) + 'px';
+            preview.classList.add('active');
+        }
+
+        // Hide comment preview
+        function hideCommentPreview() {
+            const preview = document.getElementById('commentPreview');
+            preview.classList.remove('active');
+        }
+
+        // Show share modal
+        function showShareModal(postId) {
+            const shareModal = document.querySelector('.share-modal');
+            shareModal.classList.add('active');
+            
+            // Set up share buttons (in a real app, these would have proper sharing URLs)
+            const shareOptions = document.querySelectorAll('.share-option');
+            shareOptions.forEach(option => {
+                option.onclick = function() {
+                    alert(`Sharing post ${postId} on ${this.querySelector('span').textContent}`);
+                    closeShareModal();
+                };
+            });
+        }
+
+        // Close share modal
+        function closeShareModal() {
+            const shareModal = document.querySelector('.share-modal');
+            shareModal.classList.remove('active');
+        }
+
+        // Handle media button click
+        function handleMediaButton(action, postId) {
+            switch(action) {
+                case 'read':
+                    showFullBlog(postId);
+                    break;
+                case 'buy':
+                    alert(`Redirecting to purchase course for post ${postId}`);
+                    break;
+                case 'watch':
+                    alert(`Playing video for post ${postId}`);
+                    break;
+                case 'demo':
+                    alert(`Showing demo for post ${postId}`);
+                    break;
+                case 'download':
+                    alert(`Downloading code for post ${postId}`);
+                    break;
+                default:
+                    console.log(`Action ${action} for post ${postId}`);
+            }
+        }
+
+        // Show full blog in modal
+        function showFullBlog(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post) return;
+            
+            // Set modal title
+            document.getElementById('modalTitle').textContent = post.title;
+            
+            // Set modal meta information
+            document.getElementById('modalMeta').innerHTML = `
+                <span>By ${post.author}</span>
+                <span>${post.date}</span>
+                <span>${post.category}</span>
+            `;
+            
+            // Set modal content
+            document.getElementById('modalFullContent').innerHTML = post.fullContent || post.content;
+            
+            // Set modal media
+            const modalMedia = document.getElementById('modalMedia');
+            modalMedia.innerHTML = '';
+            
+            if (post.media.type === 'slideshow') {
+                // For slideshow posts, show the first image in the modal
+                const firstItem = post.media.items[0];
+                if (firstItem.type === 'image') {
+                    modalMedia.innerHTML = `
+                        <img src="${firstItem.url}" alt="${firstItem.alt}" class="modal-image" data-media-type="image" data-title="${firstItem.title}" data-description="${firstItem.description}">
+                    `;
+                } else if (firstItem.type === 'video') {
+                    modalMedia.innerHTML = `
+                        <iframe src="${firstItem.url}" class="modal-video" frameborder="0" allowfullscreen data-media-type="video" data-title="${firstItem.title}" data-description="${firstItem.description}"></iframe>
+                    `;
+                }
+            } else if (post.media.type === 'video') {
+                modalMedia.innerHTML = `
+                    <iframe src="${post.media.url}" class="modal-video" frameborder="0" allowfullscreen data-media-type="video" data-title="${post.media.title}" data-description="${post.media.description}"></iframe>
+                `;
+            } else if (post.media.type === 'image') {
+                modalMedia.innerHTML = `
+                    <img src="${post.media.url}" alt="${post.media.alt}" class="modal-image" data-media-type="image" data-title="${post.media.title}" data-description="${post.media.description}">
+                `;
+            }
+            
+            // Show the modal
+            document.getElementById('blogModal').classList.add('active');
+        }
+
+        // Close blog modal
+        function closeBlogModal() {
+            document.getElementById('blogModal').classList.remove('active');
+        }
+
+        // Show fullscreen viewer
+        function showFullscreenViewer(mediaElement) {
+            const viewer = document.getElementById('fullscreenViewer');
+            const viewerMedia = document.getElementById('viewerMedia');
+            const viewerTitle = document.getElementById('viewerTitle');
+            const viewerDescription = document.getElementById('viewerDescription');
+            
+            // Clear previous content
+            viewerMedia.innerHTML = '';
+            
+            const mediaType = mediaElement.getAttribute('data-media-type');
+            const title = mediaElement.getAttribute('data-title');
+            const description = mediaElement.getAttribute('data-description');
+            
+            if (mediaType === 'image') {
+                const imgSrc = mediaElement.src;
+                viewerMedia.innerHTML = `
+                    <img src="${imgSrc}" class="fullscreen-image">
+                `;
+            } else if (mediaType === 'video') {
+                const videoSrc = mediaElement.src;
+                viewerMedia.innerHTML = `
+                    <iframe src="${videoSrc}" class="fullscreen-video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                `;
+            }
+            
+            // Set caption
+            viewerTitle.textContent = title;
+            viewerDescription.textContent = description;
+            
+            // Show viewer
+            viewer.classList.add('active');
+            
+            // Auto-play videos
+            if (mediaType === 'video') {
+                setTimeout(() => {
+                    const iframe = viewerMedia.querySelector('iframe');
+                    if (iframe) {
+                        // For YouTube videos, we can't auto-play due to browser restrictions
+                        // In a real implementation, you might use the YouTube API
+                    }
+                }, 500);
+            }
+        }
+
+        // Close fullscreen viewer
+        function closeFullscreenViewer() {
+            document.getElementById('fullscreenViewer').classList.remove('active');
+        }
+
+        // Initialize slideshow for a post
+        function initSlideshow(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post || post.media.type !== 'slideshow') return;
+            
+            const slideshow = document.querySelector(`.media-slideshow[data-post-id="${postId}"]`);
+            if (!slideshow) return;
+            
+            const slides = slideshow.querySelectorAll('.media-slide');
+            let currentSlide = 0;
+            
+            // Function to show a specific slide
+            function showSlide(index) {
+                // Remove active class from all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active', 'zooming');
+                });
+                
+                // Add active class to current slide
+                slides[index].classList.add('active');
+                
+                // Start zoom animation after a short delay
+                setTimeout(() => {
+                    slides[index].classList.add('zooming');
+                }, 500);
+            }
+            
+            // Function to go to next slide
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+            
+            // Show first slide initially
+            showSlide(currentSlide);
+            
+            // Auto-advance slides every 5 seconds
+            const slideInterval = setInterval(nextSlide, 5000);
+            
+            // Return function to clear interval if needed
+            return () => clearInterval(slideInterval);
+        }
+
+        // Render blog posts
+        function renderBlogPosts() {
+            const postsContainer = document.querySelector('.posts-container');
+            postsContainer.innerHTML = '';
+            
+            blogPosts.forEach(post => {
+                const likes = getLikes();
+                const isLiked = likes[post.id] || false;
+                
+                // Create media element based on type
+                let mediaElement = '';
+                if (post.media) {
+                    if (post.media.type === 'slideshow') {
+                        let slidesHTML = '';
+                        post.media.items.forEach((item, index) => {
+                            if (item.type === 'image') {
+                                slidesHTML += `
+                                    <img src="${item.url}" alt="${item.alt}" class="media-slide ${index === 0 ? 'active' : ''}" 
+                                         data-media-type="image" data-title="${item.title}" data-description="${item.description}">
+                                `;
+                            } else if (item.type === 'video') {
+                                slidesHTML += `
+                                    <iframe src="${item.url}" class="media-slide post-video ${index === 0 ? 'active' : ''}" 
+                                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen data-media-type="video" data-title="${item.title}" data-description="${item.description}">
+                                    </iframe>
+                                `;
+                            }
+                        });
+                        
+                        mediaElement = `
+                            <div class="post-media">
+                                <div class="media-slideshow" data-post-id="${post.id}">
+                                    ${slidesHTML}
+                                </div>
+                                <div class="media-overlay">
+                                    <h3 class="media-title">${post.media.items[0].title}</h3>
+                                    <p class="media-description">${post.media.items[0].description}</p>
+                                    <div class="media-actions">
+                                        <button class="btn btn-primary" data-action="${post.media.button1.action}" data-post-id="${post.id}">
+                                            ${post.media.button1.text}
+                                        </button>
+                                        <button class="btn btn-secondary" data-action="${post.media.button2.action}" data-post-id="${post.id}">
+                                            ${post.media.button2.text}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (post.media.type === 'video') {
+                        mediaElement = `
+                            <div class="post-media">
+                                <iframe 
+                                    src="${post.media.url}" 
+                                    class="post-video"
+                                    title="${post.media.title}"
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen data-media-type="video" data-title="${post.media.title}" data-description="${post.media.description}">
+                                </iframe>
+                                <div class="media-overlay">
+                                    <h3 class="media-title">${post.media.title}</h3>
+                                    <p class="media-description">${post.media.description}</p>
+                                    <div class="media-actions">
+                                        <button class="btn btn-primary" data-action="${post.media.button1.action}" data-post-id="${post.id}">
+                                            ${post.media.button1.text}
+                                        </button>
+                                        <button class="btn btn-secondary" data-action="${post.media.button2.action}" data-post-id="${post.id}">
+                                            ${post.media.button2.text}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (post.media.type === 'image') {
+                        mediaElement = `
+                            <div class="post-media">
+                                <img src="${post.media.url}" alt="${post.media.alt}" class="post-image" 
+                                     data-media-type="image" data-title="${post.media.title}" data-description="${post.media.description}">
+                                <div class="media-overlay">
+                                    <h3 class="media-title">${post.media.title}</h3>
+                                    <p class="media-description">${post.media.description}</p>
+                                    <div class="media-actions">
+                                        <button class="btn btn-primary" data-action="${post.media.button1.action}" data-post-id="${post.id}">
+                                            ${post.media.button1.text}
+                                        </button>
+                                        <button class="btn btn-secondary" data-action="${post.media.button2.action}" data-post-id="${post.id}">
+                                            ${post.media.button2.text}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                const postElement = document.createElement('article');
+                postElement.className = 'post';
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <h2 class="post-title">${post.title}</h2>
+                        <div class="post-meta">
+                            <span>By ${post.author}</span>
+                            <span>${post.date}</span>
+                            <span>${post.category}</span>
+                        </div>
+                    </div>
+                    ${mediaElement}
+                    <div class="post-content">
+                        <p>${post.content}</p>
+                        <div class="see-more-overlay">
+                            <button class="see-more-btn" data-post-id="${post.id}">See More</button>
+                        </div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn ${isLiked ? 'liked' : ''}" data-post-id="${post.id}">
+                            <i class="fas fa-heart"></i> <span class="like-count" data-post-id="${post.id}">${isLiked ? '1 like' : '0 likes'}</span>
+                        </button>
+                        <button class="action-btn comment-btn" data-post-id="${post.id}">
+                            <i class="fas fa-comment"></i> Comment
+                        </button>
+                        <button class="action-btn share-btn" data-post-id="${post.id}">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                    <div class="comments-section" data-post-id="${post.id}">
+                        <div class="comments-list" data-post-id="${post.id}"></div>
+                        <form class="comment-form" data-post-id="${post.id}">
+                            <textarea class="comment-input" data-post-id="${post.id}" placeholder="Add a comment..."></textarea>
+                            <button type="submit" class="comment-submit">Post Comment</button>
+                        </form>
+                    </div>
+                `;
+                
+                postsContainer.appendChild(postElement);
+                
+                // Display existing comments
+                displayComments(post.id);
+                
+                // Initialize slideshow if applicable
+                if (post.media.type === 'slideshow') {
+                    setTimeout(() => initSlideshow(post.id), 100);
+                }
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    toggleLike(postId);
+                });
+            });
+            
+            document.querySelectorAll('.comment-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    toggleComments(postId);
+                });
+            });
+            
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    showShareModal(postId);
+                });
+            });
+            
+            document.querySelectorAll('.comment-form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    const commentInput = this.querySelector('.comment-input');
+                    addComment(postId, commentInput.value);
+                });
+            });
+            
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    handleMediaButton(action, postId);
+                });
+            });
+            
+            document.querySelectorAll('.see-more-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    showFullBlog(postId);
+                });
+            });
+            
+            // Add click events for media elements
+            document.querySelectorAll('.post-media img, .post-media iframe, .media-slide, .modal-media img, .modal-media iframe').forEach(media => {
+                media.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    showFullscreenViewer(this);
+                });
+            });
+            
+            // Add hover events for comments
+            document.addEventListener('mouseover', function(e) {
+                const commentElement = e.target.closest('.comment');
+                if (commentElement) {
+                    const comments = getComments();
+                    const commentAuthor = commentElement.querySelector('.comment-author').textContent;
+                    const commentText = commentElement.querySelector('.comment-text').textContent;
+                    
+                    // Find the matching comment in our data
+                    let matchedComment = null;
+                    for (const postId in comments) {
+                        const postComments = comments[postId];
+                        for (const comment of postComments) {
+                            if (comment.author === commentAuthor && comment.text === commentText) {
+                                matchedComment = comment;
+                                break;
+                            }
+                        }
+                        if (matchedComment) break;
+                    }
+                    
+                    if (matchedComment) {
+                        showCommentPreview(matchedComment, e);
+                    }
+                }
+            });
+            
+            document.addEventListener('mouseout', function(e) {
+                if (!e.target.closest('.comment-preview') && !e.target.closest('.comment')) {
+                    hideCommentPreview();
+                }
+            });
+            
+            document.getElementById('closeModal').addEventListener('click', closeBlogModal);
+            document.getElementById('closeShareModal').addEventListener('click', closeShareModal);
+            document.getElementById('closeViewer').addEventListener('click', closeFullscreenViewer);
+            
+            // Close modals when clicking outside
+            document.getElementById('blogModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeBlogModal();
+                }
+            });
+            
+            document.getElementById('fullscreenViewer').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeFullscreenViewer();
+                }
+            });
+        }
+
+        // Initialize the blog
+        function initBlog() {
+            initializeStorage();
+            renderBlogPosts();
+        }
+
+        // Start the blog when the page loads
+        document.addEventListener('DOMContentLoaded', initBlog);

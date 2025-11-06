@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdLink Marketing - Connect Ads to Products</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --gray: #6c757d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+            padding-left: 3rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Page 1: All Ads */
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ad-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ad-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ad-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ad-content {
+            padding: 1.2rem;
+        }
+
+        .ad-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .ad-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .ad-link {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ad-link:hover {
+            background: var(--secondary);
+        }
+
+        /* Page 2: Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-content {
+            padding: 1.2rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.6rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 0.2rem;
+            cursor: pointer;
+        }
+
+        .buy-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .buy-btn:hover {
+            background: var(--secondary);
+        }
+
+        .ad-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .ad-btn:hover {
+            background: #d9047a;
+        }
+
+        /* Page 3: Analytics */
+        .analytics-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .analytics-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .visitor-list {
+            margin-top: 2rem;
+        }
+
+        .visitor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .visitor-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .visitor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: 700;
+        }
+
+        .visitor-details h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .visitor-details p {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .visitor-time {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Zoom Ad Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+
+        
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: calc(90vh - 120px);
+            overflow-y: auto;
+        }
+
+        .zoom-ad-container {
+            margin-bottom: 2rem;
+        }
+
+        .zoom-ad-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 8px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+
+        .zoom-ad-image.zoomed {
+            transform: scale(1.5);
+            cursor: zoom-out;
+        }
+
+        .zoom-ad-details {
+            margin-top: 1rem;
+        }
+
+        .zoom-ad-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .zoom-ad-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Video Ads Slider */
+        .video-ads-container {
+            margin-top: 2rem;
+        }
+
+        .video-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .video-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .video-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .video-slide video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            gap: 10px;
+        }
+
+        .video-control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .video-control-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .video-progress {
+            margin-top: 1rem;
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #adb5bd;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #495057;
+            margin-top: 1.5rem;
+            color: #adb5bd;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 15px;
+                top: 15px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                max-width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ads-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .product-btn {
+                margin: 0.2rem 0;
+            }
+
+            .modal-body {
+                padding: 1rem;
+            }
+        }
+
+        /* Blog Styles */
+
+         .blog-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: #2c3e50;
+        }
+
+        .posts-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .post {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .post-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .post-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .post-meta {
+            display: flex;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .post-meta span {
+            margin-right: 1rem;
+        }
+
+        .post-media {
+            width: 100%;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .media-slideshow {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .media-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 8s linear;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .media-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .media-slide.zooming {
+            transform: scale(1.1);
+        }
+
+        .post-video {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+        }
+
+        .media-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 1.5rem;
+            z-index: 2;
+        }
+
+        .media-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .media-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #27ae60;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+            position: relative;
+            max-height: 150px;
+            overflow: hidden;
+        }
+
+        .post-content.expanded {
+            max-height: none;
+        }
+
+        .see-more-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, white);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 10px;
+        }
+
+        .see-more-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .see-more-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .post-actions {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: #3498db;
+        }
+
+        .action-btn i {
+            margin-right: 0.5rem;
+        }
+
+        .like-btn.liked {
+            color: #e74c3c;
+        }
+
+        .comments-section {
+            padding: 0 1.5rem 1.5rem;
+            display: none;
+        }
+
+        .comments-section.active {
+            display: block;
+        }
+
+        .comments-list {
+            margin-bottom: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .comment {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .comment:last-child {
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            color: #2c3e50;
+        }
+
+        .comment-text {
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-date {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-input {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .comment-submit {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            align-self: flex-end;
+            transition: background-color 0.3s;
+        }
+
+        .comment-submit:hover {
+            background-color: #2980b9;
+        }
+
+        .comment-preview {
+            position: fixed;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 1rem;
+            width: 300px;
+            z-index: 1000;
+            display: none;
+            border: 1px solid #e0e0e0;
+        }
+
+        .comment-preview.active {
+            display: block;
+        }
+
+        .comment-preview .comment {
+            padding: 0.5rem 0;
+            border-bottom: none;
+        }
+
+        
+
+        /* Full Screen Viewer Styles */
+        .fullscreen-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            flex-direction: column;
+        }
+
+        .fullscreen-viewer.active {
+            display: flex;
+        }
+
+        .viewer-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fullscreen-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .fullscreen-video {
+            width: 90vw;
+            height: 90vh;
+            max-width: 1200px;
+        }
+
+        .viewer-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .viewer-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .viewer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .viewer-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+
+        .viewer-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .viewer-description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-media {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-text {
+            padding: 2rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .modal-meta span {
+            margin-right: 1.5rem;
+        }
+
+        .modal-full-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .share-modal.active {
+            display: flex;
+        }
+
+        .share-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .share-options {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+
+        .share-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .share-option:hover {
+            transform: scale(1.1);
+        }
+
+        .share-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .facebook {
+            color: #3b5998;
+        }
+
+        .twitter {
+            color: #1da1f2;
+        }
+
+        .linkedin {
+            color: #0077b5;
+        }
+
+        .whatsapp {
+            color: #25d366;
+        }
+
+        @media (max-width: 768px) {
+           
+
+           
+            
+            .media-actions {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 0;
+            }
+            
+            .modal-text {
+                padding: 1.5rem;
+            }
+            
+            .fullscreen-video {
+                width: 95vw;
+                height: auto;
+                max-height: 70vh;
+            }
+            
+            .viewer-caption {
+                padding: 0.5rem;
+            }
+            
+            .viewer-title {
+                font-size: 1.2rem;
+            }
+            
+            .viewer-description {
+                font-size: 0.9rem;
+            }
+        }
+
+
+
+
+
+        
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-ad"></i>
+                    AdLink Marketing
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="page1">All Ads</a></li>
+                        <li><a href="#" class="nav-link" data-page="page2">Products</a></li>
+                        <li><a href="#" class="nav-link" data-page="page4">Blog</a></li>
+                        <li><a href="#" class="nav-link" data-page="page3">Analytics</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="container">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-box" placeholder="Search ads, products, and more...">
+        </div>
+    </div>
+
+    <!-- Page 1: All Ads -->
+    <div class="container">
+        <div class="page active" id="page1">
+            <h2>All Advertisement Links</h2>
+            <div class="ads-grid">
+                <!-- Ads will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Page 2: Products -->
+        <div class="page" id="page2">
+            <h2>Products with Ad Links</h2>
+            <div class="products-grid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Page 3: Analytics -->
+        <div class="page" id="page3">
+            <h2>Visitor Analytics</h2>
+            <div class="analytics-container">
+                <h3 class="analytics-title">Real-time Visitor Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-visitors">0</div>
+                        <div class="stat-label">Total Visitors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="unique-visitors">0</div>
+                        <div class="stat-label">Unique Visitors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="current-visitors">0</div>
+                        <div class="stat-label">Current Visitors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avg-time">0m</div>
+                        <div class="stat-label">Avg. Time on Site</div>
+                    </div>
+                </div>
+
+                <h3 class="analytics-title">Recent Visitors</h3>
+                <div class="visitor-list" id="visitor-list">
+                    <!-- Visitor list will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        <!-- Page 3: Analytics -->
+        <div class="page" id="page4">
+<h1 class="blog-title">Latest Blog Posts</h1>
+        
+        <div class="posts-container">
+            <!-- Blog posts will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Full Screen Viewer -->
+    <div class="fullscreen-viewer" id="fullscreenViewer">
+        <div class="viewer-content">
+            <div class="viewer-controls">
+                <button class="viewer-btn" id="closeViewer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="viewerMedia">
+                <!-- Media will be dynamically added here -->
+            </div>
+            <div class="viewer-caption" id="viewerCaption">
+                <h3 class="viewer-title" id="viewerTitle">Title</h3>
+                <p class="viewer-description" id="viewerDescription">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Blog Post Modal -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Blog Title</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-media" id="modalMedia">
+                    <!-- Media will be dynamically added here -->
+                </div>
+                <div class="modal-text">
+                    <div class="modal-meta" id="modalMeta">
+                        <!-- Meta information will be dynamically added here -->
+                    </div>
+                    <div class="modal-full-content" id="modalFullContent">
+                        <!-- Full content will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="share-modal">
+        <div class="share-content">
+            <h2>Share this post</h2>
+            <div class="share-options">
+                <div class="share-option facebook">
+                    <div class="share-icon"><i class="fab fa-facebook"></i></div>
+                    <span>Facebook</span>
+                </div>
+                <div class="share-option twitter">
+                    <div class="share-icon"><i class="fab fa-twitter"></i></div>
+                    <span>Twitter</span>
+                </div>
+                <div class="share-option linkedin">
+                    <div class="share-icon"><i class="fab fa-linkedin"></i></div>
+                    <span>LinkedIn</span>
+                </div>
+                <div class="share-option whatsapp">
+                    <div class="share-icon"><i class="fab fa-whatsapp"></i></div>
+                    <span>WhatsApp</span>
+                </div>
+            </div>
+            <button class="close-modal" id="closeShareModal">Close</button>
+        </div>
+    </div>
+
+    <div class="comment-preview" id="commentPreview">
+        <!-- Comment preview will be dynamically added here -->
+    </div>
+
+    </div>
+
+   
+    
+
+
+
+    <!-- Zoom Ad Modal -->
+    <div class="modal-overlay" id="adModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Advertisement Details</h3>
+                <button class="close-modal" id="closeAdModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="zoom-ad-container">
+                    <img id="zoomAdImage" class="zoom-ad-image" src="" alt="Advertisement">
+                    <div class="zoom-ad-details">
+                        <h3 id="zoomAdTitle" class="zoom-ad-title"></h3>
+                        <p id="zoomAdDescription" class="zoom-ad-description"></p>
+                    </div>
+                </div>
+                
+                <div class="video-ads-container">
+                    <h3>Related Video Ads</h3>
+                    <div class="video-slider">
+                        <div class="video-slides" id="videoSlides">
+                            <!-- Video slides will be populated by JavaScript -->
+                        </div>
+                        <div class="video-controls">
+                            <button class="video-control-btn" id="prevVideo">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="video-control-btn" id="playPauseVideo">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="video-control-btn" id="nextVideo">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="video-progress" id="videoProgress">
+                            <!-- Progress dots will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About AdLink</h3>
+                    <p>Connecting advertisers with consumers through targeted product placements and analytics.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Advertise with Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@adlink.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Marketing St, Ad City</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 AdLink Marketing. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+   <script src="script.js"></script>
+</body>
+</html>
